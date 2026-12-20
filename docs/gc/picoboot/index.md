@@ -30,10 +30,6 @@ import HeroSection from '@site/src/components/HeroSection';
   }}
 />
 
-:::secondary[Archived content]
-This page covers PicoBoot v1 (firmware v0.5.x and older). It stays here as a reference for existing installs. For new installs, see the [PicoBoot v2 documentation](/gc/picoboot-v2).
-:::
-
 ## Documentation
 
 <DocCardList />

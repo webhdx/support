@@ -8,10 +8,6 @@ import Figure from '@site/src/components/Figure';
 
 # Troubleshooting
 
-:::secondary[Archived content]
-This page covers PicoBoot v1 (firmware v0.5.x and older). It stays here as a reference for existing installs. For new installs, see the [PicoBoot v2 documentation](/gc/picoboot-v2).
-:::
-
 ## Problem: Stuck at gekkoboot debug screen
 
 ### Cause: SD card setup issues
