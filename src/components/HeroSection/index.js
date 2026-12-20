@@ -4,10 +4,8 @@ import ThemedImage from '@theme/ThemedImage';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 const HeroSection = ({ title, description, features, githubUrl, logoSrc, className }) => {
-  const backgroundImage = className === 'picoboot' ? useBaseUrl('/img/picoboot/logo.svg') : useBaseUrl('/img/eth2gc/ETH2GC_Logo_Light.png');
-
   return (
-    <div className={`hero project ${className}`} style={{ backgroundImage: `url(${backgroundImage}) !important` }}>
+    <div className={`hero project ${className}`}>
       <div className="container">
         <div className="row hero__row">
           <div className="col col--8 hero__content">
