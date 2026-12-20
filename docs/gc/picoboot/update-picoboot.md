@@ -5,6 +5,10 @@ description: "Simple instructions for updating PicoBoot firmware using a PC and 
 
 # Update PicoBoot
 
+:::secondary[Archived content]
+This page covers PicoBoot v1 (firmware v0.5.x and older). It stays here as a reference for existing installs. For new installs, see the [PicoBoot v2 documentation](/gc/picoboot-v2).
+:::
+
 :::danger
 If your Pico is wired without an in-series diode (most installations prior to PicoBoot v0.4), it is recommended to disconnect the 3.3V wire during the update. This prevents supplying 3.3V to the console, which could put a high load on the power regulator on the Pico board. It can get very hot and potentially fail, causing irreparable damage. Alternatively, you can power on the console after connecting the Pico to the computer.
 :::

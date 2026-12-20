@@ -8,6 +8,10 @@ import Figure from '@site/src/components/Figure';
 
 # Install PicoBoot
 
+:::secondary[Archived content]
+This page covers PicoBoot v1 (firmware v0.5.x and older). It stays here as a reference for existing installs. For new installs, see the [PicoBoot v2 documentation](/gc/picoboot-v2).
+:::
+
 :::danger[Soldering Experience Required]
 PicoBoot is considered an easy soldering modification. However, there is significant evidence online showing that inexperienced users can easily damage their console beyond repair. Do not overestimate your soldering skills. Practice soldering on scrap electronics before attempting this installation.
 :::

@@ -5,6 +5,10 @@ description: Answers to frequently asked questions about PicoBoot, including com
 
 # FAQ 
 
+:::secondary[Archived content]
+This page covers PicoBoot v1 (firmware v0.5.x and older). It stays here as a reference for existing installs. For new installs, see the [PicoBoot v2 documentation](/gc/picoboot-v2).
+:::
+
 ### Is PicoBoot better than Flippydrive, GC Loader or CubeODE?
 
 PicoBoot in combination with Swiss and SD2SP2 v2.0 adapter achieves near perfect game compatibility and enough read throughput to play games without any stutter. This puts it in the same league as Optical Drive Emulators. PicoBoot is 4-10 times cheaper than ODEs which makes it the ultimate low budget option.

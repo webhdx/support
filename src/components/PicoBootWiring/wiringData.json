@@ -1,0 +1,244 @@
+{
+  "version": "v2.0.0 or newer",
+  "wireLengthNote": "Keep wires under 10–12 cm (4–5 in)",
+  "diode": {
+    "title": "Powering via VSYS (5V) with a Schottky diode",
+    "summary": "Power the Raspberry Pi Pico through VSYS (Pin 39) from the GameCube 5V rail using an inline Schottky diode.",
+    "orientationNote": "The diode's silver/white band (cathode) must face the VSYS pin on the Pico.",
+    "whyPoints": [
+      "Follows the official Raspberry Pi Pico datasheet recommendation for external power.",
+      "Prevents 5V back-feeding into the GameCube when you connect USB to your computer."
+    ],
+    "compatibleDiodes": ["1N5817", "1N5818", "1N5819", "1N5822", "MBR120", "SS14", "SS110"],
+    "diodeSpecNote": "Any ≥1 A, ≥20 V Schottky diode works (MBR120 is used onboard by Raspberry Pi)."
+  },
+  "signals": [
+    {
+      "id": "gp2",
+      "label": "GP2",
+      "signal": "INT",
+      "picoPin": 4,
+      "picoSide": "left",
+      "picoPos": { "x": 19, "y": 109 },
+      "color": "#8b929a",
+      "textColor": "#ffffff",
+      "purpose": "Interrupt line (required for Wi-Fi and peripherals)"
+    },
+    {
+      "id": "gp3",
+      "label": "GP3",
+      "signal": "DI",
+      "picoPin": 5,
+      "picoSide": "left",
+      "picoPos": { "x": 19, "y": 131 },
+      "color": "#45bd62",
+      "textColor": "#ffffff",
+      "purpose": "Data In — data from the GameCube"
+    },
+    {
+      "id": "gp4",
+      "label": "GP4",
+      "signal": "CS",
+      "picoPin": 6,
+      "picoSide": "left",
+      "picoPos": { "x": 19, "y": 152 },
+      "color": "#4285d6",
+      "textColor": "#ffffff",
+      "purpose": "Chip Select on U10 (IPL / RTC-DOL)"
+    },
+    {
+      "id": "gp5",
+      "label": "GP5",
+      "signal": "CLK",
+      "picoPin": 7,
+      "picoSide": "left",
+      "picoPos": { "x": 19, "y": 174 },
+      "color": "#e55fa4",
+      "textColor": "#ffffff",
+      "purpose": "EXI bus clock"
+    },
+    {
+      "id": "gnd",
+      "label": "GND",
+      "signal": "GND",
+      "picoPin": 8,
+      "picoSide": "left",
+      "picoPos": { "x": 19, "y": 196 },
+      "color": "#18191c",
+      "textColor": "#ffffff",
+      "purpose": "Ground — bridge the two pads on Serial Port 1 and solder GND to the bridge"
+    },
+    {
+      "id": "gp6",
+      "label": "GP6",
+      "signal": "DO",
+      "picoPin": 9,
+      "picoSide": "left",
+      "picoPos": { "x": 19, "y": 218 },
+      "color": "#ee8c34",
+      "textColor": "#ffffff",
+      "purpose": "Data Out — data to the GameCube (U10)"
+    },
+    {
+      "id": "vsys",
+      "label": "VSYS",
+      "shortLabel": "VSYS",
+      "signal": "5V via diode",
+      "picoPin": 39,
+      "picoSide": "right",
+      "picoPos": { "x": 175, "y": 65 },
+      "color": "#de2424",
+      "textColor": "#ffffff",
+      "purpose": "5V power into Pico VSYS (Pin 39) through a Schottky diode (band toward Pico)"
+    }
+  ],
+  "boardViewBox": { "width": 1000, "height": 1333.33 },
+  "boards": [
+    {
+      "id": "dol-001",
+      "name": "DOL-001",
+      "subtitle": "Digital AV Out · All solder points on Top (Side A)",
+      "bridgeNote": "Bridge the two pads on Serial Port 1 as shown and solder the GND wire to them.",
+      "sides": [
+        {
+          "id": "top",
+          "label": "Top",
+          "silkscreen": "SIDE-A",
+          "image": "/img/picoboot-v2/wiring/dol001-top.webp",
+          "rawFilename": "dol001_top.jpg",
+          "defaultRegion": { "x": 115, "y": 730, "w": 510, "h": 320 },
+          "points": [
+            {
+              "signalId": "gp2",
+              "x": 202.4,
+              "y": 905.4,
+              "dir": "down",
+              "location": "Serial Port 2 pad cluster (left of FIL15), right-inner column, 2nd pad down"
+            },
+            {
+              "signalId": "gp4",
+              "x": 396.8,
+              "y": 801.9,
+              "dir": "up",
+              "location": "U10 (IPL chip), top row, 3rd leg from left"
+            },
+            {
+              "signalId": "gp6",
+              "x": 388.9,
+              "y": 841.6,
+              "dir": "down",
+              "location": "U10 (IPL chip), bottom row, 2nd leg from left"
+            },
+            {
+              "signalId": "gnd",
+              "x": 329.4,
+              "y": 924.6,
+              "bridgeTo": { "x": 342.6, "y": 929.9 },
+              "dir": "left",
+              "location": "Serial Port 1 — bridge the top-left pad and adjacent upper-row pin, then solder GND"
+            },
+            {
+              "signalId": "gp5",
+              "x": 362.1,
+              "y": 943.1,
+              "dir": "down-left",
+              "location": "Serial Port 1, lower inner row, 2nd pin from left"
+            },
+            {
+              "signalId": "gp3",
+              "x": 375.0,
+              "y": 943.1,
+              "dir": "down-right",
+              "location": "Serial Port 1, lower inner row, 3rd pin from left"
+            },
+            {
+              "signalId": "vsys",
+              "x": 533.7,
+              "y": 968.9,
+              "dir": "down",
+              "location": "Left side of FIL4 and test pad below — connect via Schottky diode to Pico VSYS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dol-101",
+      "name": "DOL-101",
+      "subtitle": "Analog AV only · Solder points on Top (Side A) and Bottom (Side B)",
+      "bridgeNote": "Bridge the two pads on Serial Port 1 as shown and solder the GND wire to them.",
+      "sides": [
+        {
+          "id": "top",
+          "label": "Top",
+          "silkscreen": "SIDE-A",
+          "image": "/img/picoboot-v2/wiring/dol101-top.webp",
+          "rawFilename": "dol101_top.jpg",
+          "defaultRegion": { "x": 195, "y": 830, "w": 420, "h": 260 },
+          "points": [
+            {
+              "signalId": "gnd",
+              "x": 301.0,
+              "y": 940.7,
+              "bridgeTo": { "x": 317.5, "y": 947.9 },
+              "dir": "left",
+              "location": "Serial Port 1 — bridge the top-left pad and adjacent upper-row pin, then solder GND"
+            },
+            {
+              "signalId": "gp5",
+              "x": 341.1,
+              "y": 965,
+              "dir": "down-left",
+              "location": "Serial Port 1, lower inner row, 2nd pin from left"
+            },
+            {
+              "signalId": "gp3",
+              "x": 356.3,
+              "y": 965,
+              "dir": "down-right",
+              "location": "Serial Port 1, lower inner row, 3rd pin from left"
+            },
+            {
+              "signalId": "vsys",
+              "x": 549.2,
+              "y": 995.1,
+              "dir": "down",
+              "location": "Left side of FIL4 and test pad next to it — connect via Schottky diode to Pico VSYS"
+            }
+          ]
+        },
+        {
+          "id": "bottom",
+          "label": "Bottom",
+          "silkscreen": "SIDE-B",
+          "image": "/img/picoboot-v2/wiring/dol101-bottom.webp",
+          "rawFilename": "dol101_bottom.jpg",
+          "defaultRegion": { "x": 340, "y": 715, "w": 295, "h": 280 },
+          "points": [
+            {
+              "signalId": "gp2",
+              "x": 483.0,
+              "y": 777.8,
+              "dir": "right",
+              "location": "INT via below C55 (3rd via down directly below the capacitor next to C55, above the mounting hole)"
+            },
+            {
+              "signalId": "gp4",
+              "x": 472,
+              "y": 887.1,
+              "dir": "up",
+              "location": "U10 (IPL chip on bottom), top row, 3rd leg from left"
+            },
+            {
+              "signalId": "gp6",
+              "x": 461.4,
+              "y": 929.3,
+              "dir": "down",
+              "location": "U10 (IPL chip on bottom), bottom row, 2nd leg from left"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

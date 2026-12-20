@@ -202,3 +202,21 @@
   position: relative;
   z-index: 1;
 }
+
+/* Sidebar category with an "Archive" badge, matching <Badge type="secondary" uppercase>.
+ * Done in CSS because a React label would break the category's aria-label. On the label <span>,
+ * not the link: Infima rotates the link's ::after (the caret) while the category is collapsed. */
+.sidebar-category--archive > .menu__list-item-collapsible > .menu__link > span::after {
+  content: 'Archive';
+  display: inline-block;
+  margin-left: 8px;
+  padding: var(--ifm-badge-padding-vertical) var(--ifm-badge-padding-horizontal);
+  border: var(--ifm-badge-border-width) solid var(--ifm-color-secondary);
+  border-radius: var(--ifm-badge-border-radius);
+  background-color: var(--ifm-color-secondary);
+  color: #000; /* Infima's .badge--secondary text, the same in both themes */
+  font-size: 75%;
+  font-weight: var(--ifm-font-weight-bold);
+  line-height: 1;
+  text-transform: uppercase;
+}

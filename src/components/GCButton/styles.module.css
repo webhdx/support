@@ -1,0 +1,33 @@
+.button {
+  width: 1.5em;
+  height: 1.5em;
+  vertical-align: middle;
+}
+
+.button path {
+  fill: currentColor;
+}
+
+.button[aria-label='A'] {
+  color: #008554;
+}
+
+.button[aria-label='B'] {
+  color: #d32b40;
+}
+
+.button[aria-label='Z'] {
+  color: #6951a9;
+}
+
+[data-theme='dark'] .button[aria-label='A'] {
+  color: #12de7e;
+}
+
+[data-theme='dark'] .button[aria-label='B'] {
+  color: #ff6576;
+}
+
+[data-theme='dark'] .button[aria-label='Z'] {
+  color: #baa3ff;
+}

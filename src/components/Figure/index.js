@@ -5,7 +5,10 @@ import styles from './styles.module.css';
 const Figure = ({ img, alt, caption, zoom }) => {
   console.log(img.src.images[img.src.images.length -1].path);
   return (
-    <div className={`${styles.figureContainer} margin--lg ${zoom ? 'zoom' : ''}`}>
+    <div
+      className={`${styles.figureContainer} ${zoom ? 'zoom' : ''}`}
+      style={{ maxWidth: img.src.width }}
+    >
       {zoom ? (
         <Link href={img.src.images[img.src.images.length -1].path} target="_blank"><Image img={img} alt={alt} /></Link>
       ) : (

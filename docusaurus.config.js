@@ -80,13 +80,13 @@ const config = {
         items: [
           {
             position: 'left',
-            to: '/gc/eth2gc',
-            label: 'ETH2GC',
+            to: '/gc/picoboot-v2',
+            label: 'PicoBoot v2',
           },
           {
             position: 'left',
-            to: '/gc/picoboot',
-            label: 'PicoBoot',
+            to: '/gc/eth2gc',
+            label: 'ETH2GC',
           },
           {
             position: 'left',
@@ -121,7 +121,11 @@ const config = {
                 to: 'gc/eth2gc',
               },
               {
-                label: 'PicoBoot',
+                label: 'PicoBoot v2',
+                to: 'gc/picoboot-v2',
+              },
+              {
+                label: 'PicoBoot v1',
                 to: 'gc/picoboot',
               },
             ],

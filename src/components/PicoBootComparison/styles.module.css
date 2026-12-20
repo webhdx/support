@@ -1,0 +1,77 @@
+.wrapper {
+  container-type: inline-size;
+  margin: 1.5rem 0 0.75rem;
+}
+
+.picker {
+  display: none;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+
+.picker select {
+  font: inherit;
+  color: var(--ifm-font-color-base);
+  background: var(--ifm-background-surface-color);
+  border: 1px solid var(--ifm-color-emphasis-400);
+  border-radius: 6px;
+  padding: 0.4rem;
+}
+
+table.matrix {
+  display: table;
+  table-layout: fixed;
+  width: 100%;
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.matrix th, .matrix td {
+  padding: 0.85rem 0.4rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.matrix th:first-child {
+  text-align: left;
+  width: 21%;
+  padding-left: 0.75rem;
+}
+
+.matrix .primary {
+  background: color-mix(in srgb, var(--ifm-color-success) 11%, transparent);
+  font-weight: 600;
+}
+
+.matrix thead .primary {
+  background: #136c43;
+  color: white;
+}
+
+@container (max-width: 48rem) {
+  .picker {
+    display: flex;
+  }
+
+  .matrix .extra {
+    display: none;
+  }
+
+  .matrix th:first-child {
+    width: 35%;
+  }
+}
+
+@container (max-width: 25rem) {
+  table.matrix {
+    font-size: 0.8rem;
+  }
+
+  .matrix th, .matrix td, .matrix th:first-child {
+    padding: 0.65rem 0.25rem;
+  }
+}

@@ -1,0 +1,460 @@
+/* PicoBoot v2 landing. The hero is the BS2 boot stage: indigo dark, the intro's spotlight
+ * (#FFF8EE) and the menu's accent (#D23C82), in both site themes. The rest follows the site. */
+
+.hero {
+  --stage: #1d1c33;
+  --stage-ink: #fff8ee;
+  --stage-muted: #c8c8dd;
+  --accent: #d23c82;
+  --accent-hover: #b92e6f;
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: 3.5rem;
+  padding: 3rem 2.5rem 3rem 2.75rem;
+  overflow: hidden;
+  border-radius: 20px;
+  color: var(--stage-ink);
+  background:
+    radial-gradient(ellipse 45% 70% at 78% -5%, rgb(255 248 238 / 0.22), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 50% 120%, rgb(83 84 134 / 0.55), transparent 70%),
+    var(--stage);
+}
+
+.heroTitle {
+  margin: 0 0 1rem;
+  color: var(--stage-ink);
+  font-size: clamp(2.6rem, 6vw, 3.9rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.heroLead {
+  max-width: 54ch;
+  text-wrap: balance;
+  margin-bottom: 1.75rem;
+  color: var(--stage-muted);
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.buttonAccent {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.buttonAccent:hover {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+  color: #fff;
+}
+
+.buttonGhost {
+  border: 1px solid rgb(200 200 221 / 0.45);
+  background: transparent;
+  color: var(--stage-ink);
+}
+
+.buttonGhost:hover {
+  border-color: var(--stage-ink);
+  color: var(--stage-ink);
+}
+
+.buttonAccent:focus-visible,
+.buttonGhost:focus-visible {
+  outline: 3px solid var(--stage-ink);
+  outline-offset: 2px;
+}
+
+/* ---- Board photo ---- */
+
+.board {
+  --w: 110px;
+
+  display: block;
+  width: var(--w);
+  height: auto;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  user-select: none;
+}
+
+/* ---- Hero fan ---- */
+
+.stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 340px;
+}
+
+/* The fan with the logo over its lower part. --shift moves the pair so that boards and logo
+ * together sit centred on the hero's height (the fanned tops reach above the box). */
+.composition {
+  --shift: -36px;
+
+  position: relative;
+  translate: 0 var(--shift);
+  perspective: 1100px;
+}
+
+.fan {
+  position: relative;
+  width: 110px;
+  height: 267px;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(14deg + var(--tilt-x))) rotateY(var(--tilt-y));
+  transition: transform 0.4s ease-out;
+}
+
+/* A soft floor shadow under the fan. */
+.fan::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -28px;
+  width: 360px;
+  height: 46px;
+  transform: translateX(-50%) rotateX(80deg);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.55), transparent);
+}
+
+.slot {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: 50% 135%;
+  transform: rotateZ(calc((var(--i) - 1.5) * 15deg)) translateZ(calc(var(--i) * 6px));
+}
+
+.drop {
+  transform-style: preserve-3d;
+  animation: drop 0.9s cubic-bezier(0.3, 0.8, 0.4, 1) both;
+  animation-delay: calc(0.15s + var(--i) * 0.12s);
+}
+
+.fanBoard {
+  filter: drop-shadow(0 14px 18px rgb(0 0 0 / 0.45));
+}
+
+/* Slides up within its own layer: no translateZ, so it stays behind the boards in front of it. */
+.slot:hover .fanBoard {
+  transform: translateY(-22px);
+}
+
+@keyframes drop {
+  0% {
+    transform: translateY(-140%);
+    opacity: 0;
+  }
+  55% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  72% {
+    transform: translateY(-7%);
+  }
+  86% {
+    transform: translateY(0);
+  }
+  93% {
+    transform: translateY(-1.5%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* The PicoBoot logo in front of the fan, over the lower part of the boards. It comes in once
+ * the boards have landed, like the logo reveal of the BS2 intro. */
+.heroLogo {
+  position: absolute;
+  left: 50%;
+  bottom: -4.5rem;
+  z-index: 1;
+  width: 180px;
+  translate: -50% 0;
+  pointer-events: none; /* hover goes through to the boards behind */
+  animation: logo-in 0.6s cubic-bezier(0.2, 0.8, 0.3, 1.2) 1.2s both;
+}
+
+/* A pool of stage colour behind the logo, dimming the boards around it. */
+.heroLogo::before {
+  content: '';
+  position: absolute;
+  inset: -12% -22% -8%;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgb(29 28 51 / 0.92) 40%, rgb(29 28 51 / 0.6) 70%, transparent);
+}
+
+/* Tight shadows trace the outline, the wide one lifts the logo off the boards. */
+.heroLogo img {
+  display: block;
+  width: 100%;
+  filter: drop-shadow(0 0 1.5px rgb(29 28 51 / 0.95)) drop-shadow(0 0 4px rgb(29 28 51 / 0.8))
+    drop-shadow(0 12px 22px rgb(0 0 0 / 0.6));
+  user-select: none;
+}
+
+@keyframes logo-in {
+  from {
+    opacity: 0;
+    scale: 0.7;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* ---- Sections ---- */
+
+.section {
+  margin-bottom: 4rem;
+}
+
+.section h2 {
+  margin-bottom: 0.5rem;
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+}
+
+.sectionLead {
+  max-width: 62ch;
+  margin-bottom: 1.75rem;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 1.1rem;
+}
+
+/* Photo credit, in the hero's bottom-right corner. */
+.credit {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 0.6rem;
+  margin: 0;
+  color: rgb(200 200 221 / 0.55);
+  font-size: 0.7rem;
+}
+
+.credit a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+/* ---- Features ---- */
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.feature {
+  display: block;
+  padding: 1.25rem 1.25rem 1rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 12px;
+  color: inherit;
+  transition: border-color 0.2s;
+}
+
+.feature:hover {
+  border-color: var(--ifm-color-primary);
+  color: inherit;
+  text-decoration: none;
+}
+
+.feature:focus-visible {
+  outline: 3px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.feature h3 {
+  margin: 0.6rem 0 0.4rem;
+  font-size: 1.1rem;
+}
+
+.feature p {
+  margin-bottom: 0.5rem;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.95rem;
+}
+
+.featureIcon {
+  color: var(--ifm-color-primary);
+}
+
+/* The Wi-Fi tile is a div: its title link stretches over the whole tile, and the links in its text
+ * sit above that so they stay clickable (an <a> inside an <a> is not valid HTML). */
+.featureWifi {
+  position: relative;
+  grid-column: span 2;
+  grid-row: span 2;
+  padding: 1.75rem;
+  border-color: transparent;
+  background:
+    radial-gradient(ellipse 70% 60% at 100% 0%, rgb(210 60 130 / 0.16), transparent 70%),
+    var(--ifm-color-emphasis-100);
+}
+
+.featureWifi:hover {
+  border-color: #d23c82;
+}
+
+.stretchedLink {
+  color: inherit;
+}
+
+.stretchedLink:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+.stretchedLink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+}
+
+.stretchedLink:focus-visible {
+  outline: none;
+}
+
+.stretchedLink:focus-visible::after {
+  outline: 3px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.inlineLink {
+  position: relative;
+  z-index: 1;
+  font-weight: 600;
+}
+
+.featureWifi .featureIcon {
+  color: #d23c82;
+}
+
+.featureWifi h3 {
+  margin-top: 1rem;
+  font-size: 1.6rem;
+  letter-spacing: -0.015em;
+}
+
+.featureWifi p {
+  max-width: 52ch;
+  font-size: 1.05rem;
+}
+
+/* ---- Platform ---- */
+
+.platform {
+  padding: 2rem 2rem 1.5rem;
+  border-left: 4px solid #d23c82;
+  border-radius: 0 12px 12px 0;
+  background: var(--ifm-color-emphasis-100);
+}
+
+.platformList {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.platformList dt {
+  margin-bottom: 0.3rem;
+  font-weight: 700;
+}
+
+.platformList dd {
+  margin: 0;
+  color: var(--ifm-color-emphasis-700);
+}
+
+@media (max-width: 996px) {
+  .platformList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .platformList {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Small screens ---- */
+
+@media (max-width: 996px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 2rem 1.5rem 2.5rem;
+  }
+
+  .stage {
+    height: 300px;
+    margin-top: 0.75rem;
+    margin-bottom: 3.5rem; /* the logo hangs below the stage; keep it clear of the credit */
+  }
+
+  /* Stacked under the text: no lift towards the vertical centre, it would push into the buttons. */
+  .composition {
+    --shift: 0px;
+  }
+
+  .features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .heroActions {
+    flex-direction: column;
+  }
+
+  .heroActions > * {
+    width: 100%;
+  }
+
+  .credit {
+    left: 0;
+    right: 0;
+    text-align: center;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+  }
+
+  .featureWifi {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drop,
+  .heroLogo {
+    animation: none;
+  }
+
+  .board,
+  .fan {
+    transition: none;
+  }
+}
