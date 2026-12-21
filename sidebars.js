@@ -11,6 +11,8 @@
 
 // @ts-check
 
+import libpicoboot from './docs/gc/picoboot-v2/libpicoboot/sidebar.json';
+
 /** @type {import('@docusaurus/plugin-content-docs').SidebarsConfig} */
 
 const sidebars = {
@@ -124,7 +126,15 @@ const sidebars = {
                     {type: 'link', label: 'ROM', href: '/gc/picoboot-v2/advanced/peripherals#rom'},
                     {type: 'link', label: 'SRAM', href: '/gc/picoboot-v2/advanced/peripherals#sram'},
                     {type: 'link', label: 'RTC', href: '/gc/picoboot-v2/advanced/peripherals#rtc'},
+                  ],
+                },
+                {
+                  type: 'category',
+                  label: 'Walrus',
+                  customProps: {href: '/gc/picoboot-v2/advanced/peripherals#walrus'},
+                  items: [
                     {type: 'link', label: 'UART', href: '/gc/picoboot-v2/advanced/peripherals#uart'},
+                    {type: 'link', label: 'GPIO', href: '/gc/picoboot-v2/advanced/peripherals#gpio'},
                   ],
                 },
                 {
@@ -145,6 +155,12 @@ const sidebars = {
             },
             'gc/picoboot-v2/advanced/usb',
           ],
+        },
+        {
+          type: 'category',
+          label: 'libpicoboot API',
+          link: {type: 'doc', id: 'gc/picoboot-v2/libpicoboot/api/index'},
+          items: libpicoboot,
         },
         'gc/picoboot-v2/troubleshooting',
         'gc/picoboot-v2/faq',

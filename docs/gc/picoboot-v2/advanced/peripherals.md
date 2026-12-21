@@ -33,17 +33,42 @@ PicoBoot emulates the real-time clock (RTC) using the same commands as the origi
 
 I recommend using Swiss to synchronize the clock over the internet at startup.
 
+## Walrus
+
+PicoBoot emulates **Walrus**, the serial board in Nintendo's GameCube development kits. It shares EXI channel 0, device 1 with RTC-DOL. You can switch **UART** and **GPIO** on or off independently in the [boot menu](../boot-menu.md#switch-individual-devices-on-or-off).
+
 ### UART
 
-PicoBoot supports the UART commands used by the **Walrus** device in Nintendo's official GameCube development kits. It forwards UART traffic over USB CDC, so you can read debug output on your computer through the [PicoBoot IPL UART serial port](./usb.md).
+The UART sends debug messages from the GameCube to the [PicoBoot IPL UART serial port](./usb.md#send-and-receive-data-over-uart) over USB and passes data from your terminal back to the console. libogc2 supports the IPL UART directly.
 
-libogc2 supports UART communication natively, so applications can use it without any additional configuration.
+Walrus has 32-byte transmit and receive FIFOs. Applications can poll the UART or enable interrupts when the transmit FIFO empties, the receive FIFO fills or reception times out. UART interrupts share the Serial Port 2 INT line with Wi-Fi.
+
+### GPIO
+
+GameCube applications can read buttons or control external hardware through eight pins on the Pico. **Walrus pins 0 through 7 map to GP9 through GP16** in order. All eight start as inputs with pull-ups.
+
+For example, connect a button between **GP9** and **GND**. With the default pin direction, the input reads low while the button is pressed. This [libpicoboot](../libpicoboot/api/gpio.md) example returns a separate status so a failed read can't be mistaken for a button press.
+
+```c
+#include <picoboot/gpio.h>
+
+picoboot_status_t read_button(bool *pressed) {
+    bool high;
+    picoboot_status_t status = picoboot_gpio_get(0, &high);
+    if (status == PICOBOOT_OK) {
+        *pressed = !high;
+    }
+    return status;
+}
+```
+
+Use `picoboot_gpio_put()` to set one pin or `picoboot_gpio_write()` to set all eight levels. Set the initial level **before** switching a pin to output to avoid a brief pulse. In the mask passed to `picoboot_gpio_set_direction()`, each set bit selects an output. For example, `0x02` makes GP10 the only output. `picoboot_gpio_read()` returns the actual levels on all eight pins.
 
 ## PicoBoot peripherals
 
-I recommend using [libpicoboot](https://github.com/webhdx/libpicoboot) to access these peripherals from your applications. Its public headers document the API, and the library's source code covers the technical details of each command.
+For libogc2 applications, use **libpicoboot** from the `libpicoboot/` directory in the [PicoBoot repository](https://github.com/webhdx/PicoBoot). You can also install `libogc2-libpicoboot-git` from [webhdx-devkitpro](https://github.com/webhdx/pacman-packages). Include `<picoboot.h>` and link with `-lpicoboot`.
 
-The underlying EXI commands can change in ways that break custom implementations. **libpicoboot guarantees source-level API compatibility**, so you can update the library and rebuild your application without rewriting the code that calls it.
+The [API reference](../libpicoboot/api/index.md) is generated from the public headers. The EXI commands below can change between firmware versions. The firmware and library share the protocol definitions in `include/proto/`.
 
 | Interface | Read command | Write command | Data |
 | --- | --- | --- | --- |
@@ -57,7 +82,7 @@ The underlying EXI commands can change in ways that break custom implementations
 
 ### Info
 
-Probe before writing. A successful response identifies the firmware and tells you which peripherals are currently available. For example, to decide whether to offer Wi-Fi controls in a libogc2 application, include `picoboot/info.h` and check the enabled mask.
+libpicoboot checks for the device before accessing it. To decide which controls to show in your application, you can also query PicoBoot directly. For example, this check only offers Wi-Fi on compatible firmware with Wi-Fi enabled.
 
 ```c
 #include <picoboot/info.h>
@@ -65,15 +90,16 @@ Probe before writing. A successful response identifies the firmware and tells yo
 bool wifi_available(void) {
     picoboot_info_t info;
     return picoboot_info_get(&info) == PICOBOOT_OK &&
+           picoboot_is_compatible(&info) &&
            (info.enabled & PICOBOOT_DEVICE_WIFI) != 0;
 }
 ```
 
-Check `devices` separately to distinguish missing hardware support from a disabled peripheral. Check the firmware version for protocol compatibility.
+The `devices` mask lists what the firmware supports. The `enabled` mask shows what is active now. Check `PICOBOOT_DEVICE_UART` and `PICOBOOT_DEVICE_GPIO` separately. Older firmware may support UART alone.
 
 ### Settings
 
-PicoBoot stores which peripherals to disable at startup, along with the saved Wi-Fi network’s name (SSID), security mode and password. See [`picoboot_settings_t` in libpicoboot](https://github.com/webhdx/libpicoboot/blob/main/include/picoboot/settings.h).
+PicoBoot stores which peripherals to disable at startup, along with the saved Wi-Fi network’s name (SSID), security mode and password. To change one switch, read the current settings with `picoboot_settings_get()`, update `disabled_devices` and save with `picoboot_settings_set()`. This saves the entire settings block. Device changes take effect the next time the Pico powers up.
 
 ### Legacy config
 
@@ -89,7 +115,7 @@ The GameID command is compatible with the one used by MemCard PRO and FlipperMCE
 
 ### Flash
 
-The Flash peripheral manages PicoBoot's flash memory. The boot menu uses it to install firmware updates. For access from your own application, see the [libpicoboot Flash API](https://github.com/webhdx/libpicoboot/blob/main/include/picoboot/flash.h).
+The Flash peripheral manages PicoBoot's flash memory. The boot menu uses it to install firmware updates. Applications can read the firmware and boot payload with `picoboot_flash_read()` from `<picoboot/flash.h>`.
 
 I don't recommend writing your own firmware updater. Always use **Firmware Update** in the PicoBoot boot menu.
 

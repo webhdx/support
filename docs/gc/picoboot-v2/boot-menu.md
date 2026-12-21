@@ -48,7 +48,9 @@ Select **Spotlight Color** for the opening scene or **Accent Color** for menu hi
 
 Under **Settings → Devices**, press <GCButton name="A" /> to toggle a device. PicoBoot stores these switches in its own flash and applies them when the Pico next powers up. Leave them enabled unless you need to isolate a problem or use the console's original [clock or settings memory](./advanced/peripherals.md#sram).
 
-<Figure img={require('/img/picoboot-v2/boot-menu/devices.png')} alt="Devices tab showing switches for RTC, SRAM, UART, WiFi, I2C and GameID." caption="All six devices are enabled on this Pico W." zoom />
+The two [Walrus](./advanced/peripherals.md#walrus) switches work independently. **UART** controls the USB serial port for GameCube applications. **GPIO** gives applications access to GP9 through GP16. Turning off UART leaves the firmware log and USB storage available.
+
+<Figure img={require('/img/picoboot-v2/boot-menu/devices.png')} alt="Devices tab showing switches for RTC, SRAM, UART, WiFi, I2C and GameID." caption="This earlier firmware shows the Devices tab without the GPIO switch." zoom />
 
 ## Connect to Wi-Fi
 

@@ -77,6 +77,8 @@ PicoBoot v2 is the first step in an ecosystem of GameCube mods I'm building arou
 
 For example, the [I²C bridge](./advanced/peripherals.md#i2c) in v2 already lets Swiss control an HDMI transmitter. I plan to use that feature to build the most affordable GameCube HDMI adapter on the market.
 
+PicoBoot also emulates [Walrus](./advanced/peripherals.md#walrus), the serial board in Nintendo’s GameCube development kits. You can debug homebrew over USB and use eight GPIO pins to connect buttons or control accessories from your application.
+
 If you build your own mods, you can use [GameID](./advanced/peripherals.md#gameid) to make accessories respond to the game you're playing. An LED strip could change colors to match the game, or a small LCD or OLED screen could show its title.
 
 ## Expand your GameCube's ARAM to 32 or 64 MB

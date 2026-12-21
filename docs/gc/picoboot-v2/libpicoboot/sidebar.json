@@ -1,0 +1,75 @@
+[
+  "gc/picoboot-v2/libpicoboot/api/flash",
+  {
+    "type": "category",
+    "label": "GameID",
+    "link": {
+      "type": "doc",
+      "id": "gc/picoboot-v2/libpicoboot/api/gameid"
+    },
+    "items": [
+      "gc/picoboot-v2/libpicoboot/api/picoboot-gameid-t"
+    ]
+  },
+  "gc/picoboot-v2/libpicoboot/api/gpio",
+  {
+    "type": "category",
+    "label": "I2C bridge",
+    "link": {
+      "type": "doc",
+      "id": "gc/picoboot-v2/libpicoboot/api/i2c"
+    },
+    "items": [
+      "gc/picoboot-v2/libpicoboot/api/picoboot-i2c-info-t"
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Info",
+    "link": {
+      "type": "doc",
+      "id": "gc/picoboot-v2/libpicoboot/api/info"
+    },
+    "items": [
+      "gc/picoboot-v2/libpicoboot/api/picoboot-version-t",
+      "gc/picoboot-v2/libpicoboot/api/picoboot-info-t"
+    ]
+  },
+  "gc/picoboot-v2/libpicoboot/api/net",
+  {
+    "type": "category",
+    "label": "Settings",
+    "link": {
+      "type": "doc",
+      "id": "gc/picoboot-v2/libpicoboot/api/settings"
+    },
+    "items": [
+      "gc/picoboot-v2/libpicoboot/api/picoboot-settings-t"
+    ]
+  },
+  "gc/picoboot-v2/libpicoboot/api/status",
+  {
+    "type": "category",
+    "label": "Update",
+    "link": {
+      "type": "doc",
+      "id": "gc/picoboot-v2/libpicoboot/api/update"
+    },
+    "items": [
+      "gc/picoboot-v2/libpicoboot/api/picoboot-update-image-t"
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Wi-Fi",
+    "link": {
+      "type": "doc",
+      "id": "gc/picoboot-v2/libpicoboot/api/wifi"
+    },
+    "items": [
+      "gc/picoboot-v2/libpicoboot/api/picoboot-wifi-info-t",
+      "gc/picoboot-v2/libpicoboot/api/picoboot-wifi-status-t",
+      "gc/picoboot-v2/libpicoboot/api/picoboot-wifi-ap-t"
+    ]
+  }
+]

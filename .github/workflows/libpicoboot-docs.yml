@@ -1,0 +1,78 @@
+name: Update libpicoboot API
+
+on:
+  repository_dispatch:
+    types: [libpicoboot-docs]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: libpicoboot-docs
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check PicoBoot commit SHA
+        env:
+          SHA: ${{ github.event.client_payload.sha }}
+        run: '[[ "$SHA" =~ ^[0-9a-f]{40}$ ]]'
+
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/checkout@v7.0.1
+        with:
+          repository: webhdx/PicoBoot
+          ref: ${{ github.event.client_payload.sha }}
+          path: PicoBoot
+          sparse-checkout: libpicoboot/include
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install Doxygen 1.18.0
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL https://github.com/doxygen/doxygen/releases/download/Release_1_18_0/doxygen-1.18.0.linux.bin.tar.gz -o doxygen.tar.gz
+          echo '14fa81bdc34171edb5f1f02b1d60e74802f0439b77fa44e592565d517d72df90  doxygen.tar.gz' | sha256sum -c -
+          tar -xzf doxygen.tar.gz doxygen-1.18.0/bin/doxygen
+          echo "$RUNNER_TEMP/doxygen-1.18.0/bin" >> "$GITHUB_PATH"
+
+      - name: Generate the API reference and build the site
+        run: |
+          npm ci
+          npx --yes --package=@xpack/doxygen2docusaurus@2.2.8 -- python3 scripts/generate-libpicoboot.py PicoBoot
+          npm run build
+
+      - name: Create or update the draft PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.client_payload.sha }}
+        run: |
+          branch=feature/libpicoboot-docs
+          git add -- docs/gc/picoboot-v2/libpicoboot
+          if git diff --cached --quiet; then
+            echo "API reference is up to date."
+            exit 0
+          fi
+
+          gh auth setup-git
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Update libpicoboot API from webhdx/PicoBoot@$SHA"
+          previous=$(git ls-remote origin "refs/heads/$branch" | cut -f1)
+          git push --force-with-lease="refs/heads/$branch:$previous" origin "HEAD:refs/heads/$branch"
+
+          body="Generated from webhdx/PicoBoot@$SHA. The Docusaurus build passed."
+          pr=$(gh pr list --base main --head "$branch" --json number --jq '.[0].number // empty')
+          if [[ -n "$pr" ]]; then
+            gh pr edit "$pr" --body "$body"
+          else
+            gh pr create --draft --base main --head "$branch" --title "Update libpicoboot API reference" --body "$body"
+          fi
