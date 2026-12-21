@@ -16,34 +16,20 @@ $ yarn start
 
 This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
 
-### Refresh the libpicoboot API
+### Update the libpicoboot API reference manually
 
 Use Python 3.9+, Doxygen 1.18.0 on PATH and a PicoBoot checkout at the revision
 you want to document. From the website repository, run
 
 ```sh
-npx --yes --package=@xpack/doxygen2docusaurus@2.2.8 -- python3 scripts/generate-libpicoboot.py /path/to/PicoBoot
+npm run docs:libpicoboot -- /path/to/PicoBoot
 npm run build
 ```
 
 Edit the Doxygen comments in PicoBoot's `libpicoboot/include/`. The script
 regenerates the reference and sidebar in `docs/gc/picoboot-v2/libpicoboot/`.
-Review the generated diff and include the PicoBoot commit SHA in the update PR.
+Review and commit the generated changes with the website.
 Normal website builds use the checked-in pages and need no generator.
-
-### Sync from GitHub Actions
-
-Land the receiver in `webhdx/support` on `main` first. In Settings → Actions →
-General → Workflow permissions, enable “Allow GitHub Actions to create and
-approve pull requests”. In `webhdx/PicoBoot`, set the Actions secret
-`SUPPORT_DISPATCH_TOKEN` to a fine-grained token scoped to `webhdx/support`
-with Contents read and write access.
-
-After both workflows land, run “Trigger libpicoboot documentation update”
-in PicoBoot for the initial sync. Pushes to `main` that change
-`libpicoboot/include/**` trigger subsequent updates. The receiver builds the
-site from the supplied PicoBoot SHA and opens or updates a draft PR on
-`feature/libpicoboot-docs` when the generated files change.
 
 ### Build
 
